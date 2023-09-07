@@ -1,0 +1,148 @@
+# Documentation
+
+---------
+### Create entropy from mnemotic
+Function:
+```
+std::uint8_t * mnemotic2entropy( char const *const mnemotic, char const diccionary[][2048], 
+                                 std::size_t *const entropy_len ) noexcept;
+```
+
+Example:
+```
+std::string seed = "draw maximum video autumn canal hero victory worth color equal office wing guess century unique dismiss weasel manual evil animal predict scale truly snake";
+std::size_t entropy_len = 0;
+std::uint8_t *entropy = Cardano::mnemotic2entropy(seed.data(), Cardano::Diccionary::English, &entropy_len);
+palabras_seed.clear();
+
+........
+........
+sodium_memzero(entropy, entropy_len);
+delete[] entropy;
+
+```
+---------
+### Create mnemotic from entropy
+
+```
+
+```
+---------
+### Create master key
+Function:
+```
+bool getRawMasterKey( std::uint8_t const * const entropy, std::size_t const entropy_len, std::uint8_t const * const password,
+                      std::size_t const password_len, std::uint8_t * const mastersecretkey_out ) noexcept;
+```
+
+
+Example:
+```
+std::uint8_t masterkey[MASTERSECRETKEY_LENGTH];
+Cardano::getRawMasterKey(entropy, entropy_len, nullptr, 0 , masterkey);
+```
+
+---------
+### Create Address and Raw Address
+Function:
+```
+void getBech32Address( std::uint8_t const * const input_key, Cardano::InputKey const input_key_type, 
+                       Cardano::Network const network_id, Cardano::Wallet const wallet_type, 
+                       Cardano::Address const address_type, std::uint32_t const account_path, 
+                       std::uint32_t const address_index_path, std::string & address_out );
+```
+
+Example:
+```
+// 1852H/1815H/2H/0/1
+
+std::uint32_t account_index = 2;
+std::uint32_t address_index = 1;
+std::string address_bech32_out;
+
+Cardano::getBech32Address( masterkey, Cardano::InputKey::MasterKey, Cardano::Network::Testnet, Cardano::Wallet::HD,
+                           Cardano::Address::Base, account_index, address_index, address_bech32_out );
+```
+
+Function:
+```
+void getRawAddress( std::uint8_t const * const input_key, Cardano::InputKey const input_key_type, 
+                    Cardano::Network const network_id, Cardano::Wallet const wallet_type, 
+                    Cardano::Address const address_type, std::uint32_t const account_path, 
+                    std::uint32_t const address_index_path,
+                    std::uint8_t * const output_raw, std::uint8_t * const output_raw_len );
+```
+Example:
+```
+// 1852H/1815H/1H/2/0
+
+std::uint32_t account_index = 1;
+std::uint32_t address_index = 0;
+std::uint8_t raw_address_stake[RAWADDRESS_LENGTH_MAX];
+std::uint8_t raw_address_stake_len;
+
+Cardano::getRawAddress( masterkey, Cardano::InputKey::MasterKey, Cardano::Network::Testnet, Cardano::Wallet::HD,
+                        Cardano::Address::Stake, account_index, address_index, raw_address_stake, &raw_address_stake_len );
+
+```
+Function:
+```
+void getBech32AddressfromScript( std::string const &script, Cardano::ScriptType const script_type, 
+                                 Cardano::Network const network_id,Cardano::ScriptAddress const address_type, 
+                                 std::string & address_out );
+```
+Example:
+```
+std::string script_v1 = "49480100002221200101";
+std::string scriptv1_address;
+    
+Cardano::getBech32AddressfromScript( script_v1, Cardano::ScriptType::Plutus_Script_V1, Cardano::Network::Testnet,
+                                     Cardano::ScriptAddress::Payment, scriptv1_address );
+```
+
+### Create public and private keys
+Function:
+```
+bool getRawKey( std::uint8_t const * const input_key, Cardano::InputKey input_key_type, Cardano::Wallet wallet_type, 
+                Cardano::OutputKey output_key_type, std::uint32_t const account_path, Cardano::Role role_path, 
+                std::uint32_t const address_index_path, std::uint8_t * const output_key ) noexcept;
+```
+
+Example:
+```
+// 1852H/1815H/2H/1/0
+// Role --> Extern = base address(0), Intern = change address(1), Staking = (2), OnlyAccount = (3)
+
+std::uint32_t account_index = 2;
+std::uint32_t address_index = 0;
+std::uint8_t xsk_changeaddress[XSK_LENGTH]; // extended signing key
+
+Cardano::getRawKey( masterkey, Cardano::InputKey::MasterKey, Cardano::Wallet::HD, Cardano::OutputKey::Private,
+                    account_index, Cardano::Role::Intern, address_index, xsk_changeaddress );
+```
+
+Function:
+```
+bool getRawKey( std::uint8_t const * const input_key, Cardano::InputKey input_key_type, Cardano::Wallet wallet_type,
+                Cardano::OutputKey output_key_type,std::uint32_t const account_path, Cardano::Role role_path, 
+                std::uint8_t * const output_key ) noexcept;
+```
+Example:
+
+```
+// 1852H/1815H/2H
+
+std::uint32_t account_index = 2;
+std::uint8_t xvk_account[XVK_LENGTH]; // extended verify key
+
+Cardano::getRawKey( masterkey, Cardano::InputKey::MasterKey, Cardano::Wallet::HD, Cardano::OutputKey::Public, 
+                    account_index, Cardano::Role::OnlyAccount, xvk_account ); 
+```
+
+### Transactions
+
+#### Send Adas
+
+```
+
+```
