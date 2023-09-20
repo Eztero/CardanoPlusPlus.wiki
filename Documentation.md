@@ -144,7 +144,7 @@ Cardano::getRawKey( masterkey, Cardano::InputKey::MasterKey, Cardano::Wallet::HD
 For any action that requires interacting with the blockchain, the `Transaction` class must be used.
 The transaction class has a varied palette of subclasses, which are divided according to their function, as can be seen below:
 
-![Image](./esquema1.jpg)
+![Image](https://github.com/Eztero/CardanoPlusPlus/blob/main/images/transaction_class.jpg)
 #### Send Adas
 
 In this example, 40 adas are sent to the address "enterprise_address" and the remaining adas are returned to the "change_address" of the wallet.
