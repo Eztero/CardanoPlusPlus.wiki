@@ -1,7 +1,7 @@
 # Documentation
 
 ---------
-### Create entropy from mnemotic
+### Create mnemotic from entropy
 Function:
 ```
 std::uint8_t * mnemotic2entropy( char const *const mnemotic, char const diccionary[][2048], 
@@ -22,7 +22,7 @@ delete[] entropy;
 
 ```
 ---------
-### Create mnemotic from entropy
+### Create entropy from mnemotic
 
 ```
 
