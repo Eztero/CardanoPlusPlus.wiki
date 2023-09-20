@@ -141,8 +141,26 @@ Cardano::getRawKey( masterkey, Cardano::InputKey::MasterKey, Cardano::Wallet::HD
 
 ### Transactions
 
+For any action that requires interacting with the blockchain, the `Transaction` class must be used.
+The transaction class has a varied palette of subclasses, which are divided according to their function, as can be seen below:
+
+![Image](./esquema1.jpg)
 #### Send Adas
 
+In this example, 40 adas are sent to the address "enterprise_address" and the remaining adas are returned to the "change_address" of the wallet.
+The transaction is built by calling the `Build()` function, which is serialized in cbor and the content of this construction must be uploaded to the blockchain by the method you like the most (graphql, cardano-submit, ogmios).
 ```
+std::string enterprise_address = "addr1q45t2..........................h567";
+std::string change_address = "addr1q68h3..............................q567";
+std::uint64_t fee = 18000;
+std::uint64_t slot = 1980000;
+std::uint8_t xsk_key_baseaddress[XSK_LENGTH] = {0x81,0x64,...........,0xa2};
+
+Cardano::Transaction tx;
+tx.Body.TransactionInput.addInput("eb163cfdf6033c39b5e148b18949af8711a6c72d50f080dd4ddf6b9d33ed0b20", 1).addInput("eb163cfdf6033c39b5e148b18949af8711a6c72d50f080dd4ddf6b9d33ed0b20", 0);
+tx.Body.TransactionOutput.addOutput(enterprise_address, 40000000 ).addOutput(change_address, 12000000);
+tx.Body.addFee(fee).addInvalidAfter(slot + 300);
+tx.addExtendedSigningKey(xsk_key_baseaddress);
+std::vector<std::uint8_t> const & tx_build = tx.Build();
 
 ```
