@@ -1,14 +1,18 @@
 # Documentation
 
 ---------
-### Create mnemotic from entropy
-Function:
+### <u>Create mnemotic from entropy</u>
+
+
+---------
+### <u>Create entropy from mnemotic</u>
+**Function:** mnemotic2entropy
 ```
 std::uint8_t * mnemotic2entropy( char const *const mnemotic, char const diccionary[][2048], 
                                  std::size_t *const entropy_len ) noexcept;
 ```
 
-Example:
+**Example:**
 ```
 std::string seed = "draw maximum video autumn canal hero victory worth color equal office wing guess century unique dismiss weasel manual evil animal predict scale truly snake";
 std::size_t entropy_len = 0;
@@ -22,29 +26,23 @@ delete[] entropy;
 
 ```
 ---------
-### Create entropy from mnemotic
-
-```
-
-```
----------
-### Create master key
-Function:
+### <u>Create master key</u>
+**Function:** getRawMasterKey
 ```
 bool getRawMasterKey( std::uint8_t const * const entropy, std::size_t const entropy_len, std::uint8_t const * const password,
                       std::size_t const password_len, std::uint8_t * const mastersecretkey_out ) noexcept;
 ```
 
 
-Example:
+**Example:**
 ```
 std::uint8_t masterkey[MASTERSECRETKEY_LENGTH];
 Cardano::getRawMasterKey(entropy, entropy_len, nullptr, 0 , masterkey);
 ```
 
 ---------
-### Create Address and Raw Address
-Function:
+### <u>Create Address and Raw Address</u>
+**Function:** getBech32Address
 ```
 void getBech32Address( std::uint8_t const * const input_key, Cardano::InputKey const input_key_type, 
                        Cardano::Network const network_id, Cardano::Wallet const wallet_type, 
@@ -52,7 +50,7 @@ void getBech32Address( std::uint8_t const * const input_key, Cardano::InputKey c
                        std::uint32_t const address_index_path, std::string & address_out );
 ```
 
-Example:
+**Example:**
 ```
 // 1852H/1815H/2H/0/1
 
@@ -64,7 +62,7 @@ Cardano::getBech32Address( masterkey, Cardano::InputKey::MasterKey, Cardano::Net
                            Cardano::Address::Base, account_index, address_index, address_bech32_out );
 ```
 
-Function:
+**Function:** getRawAddress
 ```
 void getRawAddress( std::uint8_t const * const input_key, Cardano::InputKey const input_key_type, 
                     Cardano::Network const network_id, Cardano::Wallet const wallet_type, 
@@ -72,7 +70,7 @@ void getRawAddress( std::uint8_t const * const input_key, Cardano::InputKey cons
                     std::uint32_t const address_index_path,
                     std::uint8_t * const output_raw, std::uint8_t * const output_raw_len );
 ```
-Example:
+**Example:**
 ```
 // 1852H/1815H/1H/2/0
 
@@ -85,13 +83,13 @@ Cardano::getRawAddress( masterkey, Cardano::InputKey::MasterKey, Cardano::Networ
                         Cardano::Address::Stake, account_index, address_index, raw_address_stake, &raw_address_stake_len );
 
 ```
-Function:
+**Function:** getBech32AddressfromScript
 ```
 void getBech32AddressfromScript( std::string const &script, Cardano::ScriptType const script_type, 
                                  Cardano::Network const network_id,Cardano::ScriptAddress const address_type, 
                                  std::string & address_out );
 ```
-Example:
+**Example:**
 ```
 std::string script_v1 = "49480100002221200101";
 std::string scriptv1_address;
@@ -99,16 +97,21 @@ std::string scriptv1_address;
 Cardano::getBech32AddressfromScript( script_v1, Cardano::ScriptType::Plutus_Script_V1, Cardano::Network::Testnet,
                                      Cardano::ScriptAddress::Payment, scriptv1_address );
 ```
-
-### Create public and private keys
-Function:
+---------
+### <u>Create public and private keys</u>
+**Function:** getRawKey
 ```
 bool getRawKey( std::uint8_t const * const input_key, Cardano::InputKey input_key_type, Cardano::Wallet wallet_type, 
                 Cardano::OutputKey output_key_type, std::uint32_t const account_path, Cardano::Role role_path, 
                 std::uint32_t const address_index_path, std::uint8_t * const output_key ) noexcept;
 ```
+```
+bool getRawKey( std::uint8_t const * const input_key, Cardano::InputKey input_key_type, Cardano::Wallet wallet_type,
+                Cardano::OutputKey output_key_type,std::uint32_t const account_path, Cardano::Role OnlyAccount, 
+                std::uint8_t * const output_key ) noexcept;
+```
 
-Example:
+**Example:**
 ```
 // 1852H/1815H/2H/1/0
 // Role --> Extern = base address(0), Intern = change address(1), Staking = (2), OnlyAccount = (3)
@@ -121,14 +124,6 @@ Cardano::getRawKey( masterkey, Cardano::InputKey::MasterKey, Cardano::Wallet::HD
                     account_index, Cardano::Role::Intern, address_index, xsk_changeaddress );
 ```
 
-Function:
-```
-bool getRawKey( std::uint8_t const * const input_key, Cardano::InputKey input_key_type, Cardano::Wallet wallet_type,
-                Cardano::OutputKey output_key_type,std::uint32_t const account_path, Cardano::Role role_path, 
-                std::uint8_t * const output_key ) noexcept;
-```
-Example:
-
 ```
 // 1852H/1815H/2H
 
@@ -138,14 +133,14 @@ std::uint8_t xvk_account[XVK_LENGTH]; // extended verify key
 Cardano::getRawKey( masterkey, Cardano::InputKey::MasterKey, Cardano::Wallet::HD, Cardano::OutputKey::Public, 
                     account_index, Cardano::Role::OnlyAccount, xvk_account ); 
 ```
-
-### Transactions
+---------
+### <u>Transactions</u>
 
 For any action that requires interacting with the blockchain, the `Transaction` class must be used.
 The transaction class has a varied palette of subclasses, which are divided according to their function, as can be seen below:
 
 ![Image](https://github.com/Eztero/CardanoPlusPlus/blob/main/images/transaction_class.jpg)
-#### Send Adas
+#### <u>Send Adas</u>
 
 In this example, 40 adas are sent to the address "enterprise_address" and the remaining adas are returned to the "change_address" of the wallet.
 The transaction is built by calling the `Build()` function, which is serialized in cbor and the content of this construction must be uploaded to the blockchain by the method you like the most (graphql, cardano-submit, ogmios).
@@ -154,13 +149,13 @@ std::string enterprise_address = "addr1q45t2..........................h567";
 std::string change_address = "addr1q68h3..............................q567";
 std::uint64_t fee = 18000;
 std::uint64_t slot = 1980000;
-std::uint8_t xsk_key_baseaddress[XSK_LENGTH] = {0x81,0x64,...........,0xa2};
+std::uint8_t xsk_baseaddress[XSK_LENGTH] = {0x81,0x64,...........,0xa2};
 
 Cardano::Transaction tx;
 tx.Body.TransactionInput.addInput("eb163cfdf6033c39b5e148b18949af8711a6c72d50f080dd4ddf6b9d33ed0b20", 1).addInput("eb163cfdf6033c39b5e148b18949af8711a6c72d50f080dd4ddf6b9d33ed0b20", 0);
 tx.Body.TransactionOutput.addOutput(enterprise_address, 40000000 ).addOutput(change_address, 12000000);
 tx.Body.addFee(fee).addInvalidAfter(slot + 300);
-tx.addExtendedSigningKey(xsk_key_baseaddress);
+tx.addExtendedSigningKey(xsk_baseaddress);
 std::vector<std::uint8_t> const & tx_build = tx.Build();
 
 ```
