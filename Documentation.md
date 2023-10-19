@@ -142,7 +142,7 @@ The transaction class has a varied palette of subclasses, which are divided acco
 ![Image](https://github.com/Eztero/CardanoPlusPlus/blob/main/images/transaction_class.jpg)
 #### <u>Send Adas</u>
 
-In this example, 40 adas are sent to the address "enterprise_address" and the remaining adas are returned to the "change_address" of the wallet.
+In this example, 40 adas are sent to the address "enterprise_address" and the remaining adas are returned to the "change_address" of the wallet. For this, the ADAs that are contained in two utxos will be used.
 The transaction is built by calling the `Build()` function, which is serialized in cbor and the content of this construction must be uploaded to the blockchain by the method you like the most (graphql, cardano-submit, ogmios).
 ```
 std::string enterprise_address = "addr1q45t2..........................h567";
@@ -159,3 +159,29 @@ tx.addExtendedSigningKey(xsk_baseaddress);
 std::vector<std::uint8_t> const & tx_build = tx.Build();
 
 ```
+
+#### <u>Send Tokens</u>
+
+In this example, two different tokens are sent to the address "enterprise_address" and the remaining tokens are returned to the "change_address" of the wallet.
+The transaction is built by calling the `Build()` function, which is serialized in cbor and the content of this construction must be uploaded to the blockchain by the method you like the most (graphql, cardano-submit, ogmios).
+```
+std::string enterprise_address = "addr1q45t2..........................h567";
+std::string change_address = "addr1q68h3..............................q567";
+std::uint64_t fee = 18000;
+std::uint64_t slot = 1980000;
+std::uint8_t xsk_baseaddress[XSK_LENGTH] = {0x81,0x64,...........,0xa2};
+
+Cardano::Transaction tx;
+tx.Body.TransactionInput.addInput("eb163cfdf6033c39b5e148b18949af8711a6c72d50f080dd4ddf6b9d33ed0b20", 1);
+tx.Body.TransactionOutput.addOutput(enterprise_address, 5000000 )
+                         .addAsset("0ea7b6e1ac188ed5cc00a6ce904736071b86be7c884a14f5686a9c25","Tric",60)
+                         .addAsset("065270479316f1d92e00f7f9f095ebeaac9d009c878dc35ce36d3404","Ahue",10);
+tx.Body.TransactionOutput.addOutput(change_address, 85000000)
+                         .addAsset("0ea7b6e1ac188ed5cc00a6ce904736071b86be7c884a14f5686a9c25","Tric",140)
+                         .addAsset("065270479316f1d92e00f7f9f095ebeaac9d009c878dc35ce36d3404","Ahue",290);
+tx.Body.addFee(fee).addInvalidAfter(slot + 300);
+tx.addExtendedSigningKey(xsk_baseaddress);
+std::vector<std::uint8_t> const & tx_build = tx.Build();
+
+```
+
