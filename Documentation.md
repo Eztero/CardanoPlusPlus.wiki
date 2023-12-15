@@ -3,18 +3,18 @@
 ---------
 ### <u>Create mnemotic from entropy</u>
 
-**Function:**
+<u>**Function:**</u>
 Convert an entropy to mnemotic
 ```
 char * entropy2mnemotic(std::uint8_t const *const entropy, std::size_t const *const entropy_len, 
                         char const diccionary[][2048], std::size_t *const mnemotic_len) noexcept;
 ```
-**Return:**
+<u>**Return:**</u>
 
 Returns a char pointer or nullptr in case of an error, mnemotic_len indicates the length of the array.
 
 
-**Example:**
+**<u>Example:**</u>
 ```
 #include <cardanoplusplus.h>
 #include <random>
