@@ -28,7 +28,7 @@ for (int i=0; i<32; ++i) {
     entropy[i] = distribution(random_generator);
 }
 
-std::size_t mnemotic_len = 0; 
+std::size_t mnemotic_len = 0;
 char * mnemotic = entropy2mnemotic(entropy, &entropy_len, Cardano::Diccionary::English, &mnemotic_len);
 
 .................
@@ -55,6 +55,8 @@ Returns a std::uint8_t pointer or nullptr in case of an error, entropy_len indic
 
 <u>**Example:**</u>
 ```
+#include <cardanoplusplus.h>
+
 std::string seed = "draw maximum video autumn canal hero victory worth color equal office wing guess century unique dismiss weasel manual evil animal predict scale truly snake";
 std::size_t entropy_len = 0;
 std::uint8_t *entropy = Cardano::mnemotic2entropy(seed.data(), Cardano::Diccionary::English, &entropy_len);
@@ -69,22 +71,37 @@ delete[] entropy;
 ```
 ---------
 ### <u>Create master key</u>
-**Function:** getRawMasterKey
+
+<u>**Function:**</u>
+Creates a master extended private key (length 96), which is used as the basis for creating the other public and private keys.
+
 ```
 bool getRawMasterKey( std::uint8_t const * const entropy, std::size_t const entropy_len, std::uint8_t const * const password,
                       std::size_t const password_len, std::uint8_t * const mastersecretkey_out ) noexcept;
 ```
 
+<u>**Return:**</u>
 
-**Example:**
+Returns a bool, true if successful or false if an error is raised. mastersecretkey_out contains the 96 bytes master key.
+
+<u>**Example:**</u>
 ```
+#include <cardanoplusplus.h>
+
+....
+....
+
 std::uint8_t masterkey[MASTERSECRETKEY_LENGTH];
 Cardano::getRawMasterKey(entropy, entropy_len, nullptr, 0 , masterkey);
+
 ```
 
 ---------
 ### <u>Create Address and Raw Address</u>
-**Function:** getBech32Address
+
+<u>**Function:**</u>
+
+Generates an address in bech32 format ( for example: addr1....), from a master key or a public/private account key.
 ```
 void getBech32Address( std::uint8_t const * const input_key, Cardano::InputKey const input_key_type, 
                        Cardano::Network const network_id, Cardano::Wallet const wallet_type, 
@@ -92,19 +109,30 @@ void getBech32Address( std::uint8_t const * const input_key, Cardano::InputKey c
                        std::uint32_t const address_index_path, std::string & address_out );
 ```
 
-**Example:**
+<u>**Return:**</u>
+
+Does not return, but the function generates exceptions of type std::logic_error.
+Address_out receives the address in bech32 (addr1..).
+
+<u>**Example:**</u>
 ```
+#include <cardanoplusplus.h>
 // 1852H/1815H/2H/0/1
+
+.....
+.....
 
 std::uint32_t account_index = 2;
 std::uint32_t address_index = 1;
 std::string address_bech32_out;
 
 Cardano::getBech32Address( masterkey, Cardano::InputKey::MasterKey, Cardano::Network::Testnet, Cardano::Wallet::HD,
-                           Cardano::Address::Base, account_index, address_index, address_bech32_out );
-```
+                           Cardano::Address::Base_Extern, account_index, address_index, address_bech32_out );
 
-**Function:** getRawAddress
+```
+<u>**Function:**</u>
+
+Generates an address in hexadecimal format ( for example: 0xe0a112..), from a Master key or a Public/Private account key.
 ```
 void getRawAddress( std::uint8_t const * const input_key, Cardano::InputKey const input_key_type, 
                     Cardano::Network const network_id, Cardano::Wallet const wallet_type, 
@@ -112,27 +140,51 @@ void getRawAddress( std::uint8_t const * const input_key, Cardano::InputKey cons
                     std::uint32_t const address_index_path,
                     std::uint8_t * const output_raw, std::uint8_t * const output_raw_len );
 ```
-**Example:**
+
+<u>**Return:**</u>
+
+Does not return, but the function generates exceptions of type std::logic_error.
+output_raw contains the address in raw and output_raw_len indicate the length.
+
+<u>**Example:**</u>
 ```
+#include <cardanoplusplus.h>
 // 1852H/1815H/1H/2/0
+
+.....
+.....
 
 std::uint32_t account_index = 1;
 std::uint32_t address_index = 0;
 std::uint8_t raw_address_stake[RAWADDRESS_LENGTH_MAX];
 std::uint8_t raw_address_stake_len;
 
-Cardano::getRawAddress( masterkey, Cardano::InputKey::MasterKey, Cardano::Network::Testnet, Cardano::Wallet::HD,
+void Cardano::getRawAddress( masterkey, Cardano::InputKey::MasterKey, Cardano::Network::Testnet, Cardano::Wallet::HD,
                         Cardano::Address::Stake, account_index, address_index, raw_address_stake, &raw_address_stake_len );
 
 ```
-**Function:** getBech32AddressfromScript
+<u>**Function:** </u>
+
+Generates an address in bech32 format ( for example: addr1....), from a script plutus V1/V2.
+
 ```
+
 void getBech32AddressfromScript( std::string const &script, Cardano::ScriptType const script_type, 
                                  Cardano::Network const network_id,Cardano::ScriptAddress const address_type, 
                                  std::string & address_out );
+
 ```
-**Example:**
+
+<u>**Return:**</u>
+
+Does not return, but the function generates exceptions of type std::logic_error.
+Address_out contains the address in bech32 (addr1..).
+
+<u>**Example:**</u>
 ```
+#include <cardanoplusplus.h>
+.....
+.....
 std::string script_v1 = "49480100002221200101";
 std::string scriptv1_address;
     
@@ -141,7 +193,9 @@ Cardano::getBech32AddressfromScript( script_v1, Cardano::ScriptType::Plutus_Scri
 ```
 ---------
 ### <u>Create public and private keys</u>
-**Function:** getRawKey
+**Function:**
+Generates a public/private extended key in hexadecimal format, from a private extended master key or account key (public/private).
+
 ```
 bool getRawKey( std::uint8_t const * const input_key, Cardano::InputKey input_key_type, Cardano::Wallet wallet_type, 
                 Cardano::OutputKey output_key_type, std::uint32_t const account_path, Cardano::Role role_path, 
@@ -152,10 +206,18 @@ bool getRawKey( std::uint8_t const * const input_key, Cardano::InputKey input_ke
                 Cardano::OutputKey output_key_type,std::uint32_t const account_path, Cardano::Role OnlyAccount, 
                 std::uint8_t * const output_key ) noexcept;
 ```
+<u>**Return:**</u>
+
+Returns a bool, true if successful or false if an error is raised.
+output_key receives the public/private key, the length of the key varies depending on the case, for public keys the length is 64 bytes, for private keys it is 96 bytes.
+You can indicate the length of the array, with the help of the macros XVK_LENGTH (for public key) and XSK_LENGTH (for private key)
 
 **Example:**
 ```
+#include <cardanoplusplus.h>
+
 // 1852H/1815H/2H/1/0
+// create a private change address key
 // Role --> Extern = base address(0), Intern = change address(1), Staking = (2), OnlyAccount = (3)
 
 std::uint32_t account_index = 2;
@@ -167,7 +229,10 @@ Cardano::getRawKey( masterkey, Cardano::InputKey::MasterKey, Cardano::Wallet::HD
 ```
 
 ```
+#include <cardanoplusplus.h>
+
 // 1852H/1815H/2H
+// create a public account key
 
 std::uint32_t account_index = 2;
 std::uint8_t xvk_account[XVK_LENGTH]; // extended verify key
