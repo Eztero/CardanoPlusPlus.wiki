@@ -3,10 +3,46 @@
 ---------
 ### <u>Create mnemotic from entropy</u>
 
+**Function:**
+Convert an entropy to mnemotic
+```
+char * entropy2mnemotic(std::uint8_t const *const entropy, std::size_t const *const entropy_len, 
+                        char const diccionary[][2048], std::size_t *const mnemotic_len) noexcept;
+```
+**Return:**
+
+Returns a char pointer or nullptr in case of an error, mnemotic_len indicates the length of the array.
+
+
+**Example:**
+```
+#include <cardanoplusplus.h>
+#include <random>
+
+std::random_device random_generator("/dev/random");
+std::uniform_int_distribution<std::uint8_t> distribution(0,255);
+std::size_t entropy_len = 32;
+std::uint8_t entropy[entropy_len]{};
+
+for (int i=0; i<32; ++i) {
+    entropy[i] = distribution(random_generator);
+}
+
+std::size_t mnemotic_len = 0; 
+char * mnemotic = entropy2mnemotic(entropy, &entropy_len, Cardano::Diccionary::English, &mnemotic_len);
+
+.................
+.................
+
+sodium_memzero(mnemotic, mnemotic_len);
+delete[] mnemotic;
+
+```
 
 ---------
 ### <u>Create entropy from mnemotic</u>
-**Function:** mnemotic2entropy
+
+**Function:**
 ```
 std::uint8_t * mnemotic2entropy( char const *const mnemotic, char const diccionary[][2048], 
                                  std::size_t *const entropy_len ) noexcept;
@@ -21,6 +57,7 @@ palabras_seed.clear();
 
 ........
 ........
+
 sodium_memzero(entropy, entropy_len);
 delete[] entropy;
 
