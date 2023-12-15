@@ -82,7 +82,7 @@ bool getRawMasterKey( std::uint8_t const * const entropy, std::size_t const entr
 
 <u>**Return:**</u>
 
-Returns a bool, true if successful or false if an error is raised. mastersecretkey_out contains the 96 bytes master key.
+Returns a bool, true if successful or false if an error is raised. mastersecretkey_out receives the 96 bytes extended master key, You can indicate the length of the array, with the help of the macro MASTERSECRETKEY_LENGTH. 
 
 <u>**Example:**</u>
 ```
@@ -208,8 +208,8 @@ bool getRawKey( std::uint8_t const * const input_key, Cardano::InputKey input_ke
 ```
 <u>**Return:**</u>
 
-Returns a bool, true if successful or false if an error is raised.
-output_key receives the public/private key, the length of the key varies depending on the case, for public keys the length is 64 bytes, for private keys it is 96 bytes.
+Returns a bool, true if successful or false if an error is raised. 
+output_key receives the public/private key, the length of the key varies depending on the case, for public keys the length is 64 bytes, for private keys it is 96 bytes. 
 You can indicate the length of the array, with the help of the macros XVK_LENGTH (for public key) and XSK_LENGTH (for private key)
 
 **Example:**
