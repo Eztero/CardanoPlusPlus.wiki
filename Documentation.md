@@ -4,7 +4,7 @@
 ### <u>Create mnemotic from entropy</u>
 
 <u>**Function:**</u>
-Convert an entropy to mnemotic
+Convert an entropy to mnemotic.
 ```
 char * entropy2mnemotic(std::uint8_t const *const entropy, std::size_t const *const entropy_len, 
                         char const diccionary[][2048], std::size_t *const mnemotic_len) noexcept;
@@ -42,13 +42,18 @@ delete[] mnemotic;
 ---------
 ### <u>Create entropy from mnemotic</u>
 
-**Function:**
+<u>**Function:**</u>
+Convert an mnemotic to entropy.
 ```
 std::uint8_t * mnemotic2entropy( char const *const mnemotic, char const diccionary[][2048], 
                                  std::size_t *const entropy_len ) noexcept;
 ```
 
-**Example:**
+<u>**Return:**</u>
+
+Returns a std::uint8_t pointer or nullptr in case of an error, entropy_len indicates the length of the array.
+
+<u>**Example:**</u>
 ```
 std::string seed = "draw maximum video autumn canal hero victory worth color equal office wing guess century unique dismiss weasel manual evil animal predict scale truly snake";
 std::size_t entropy_len = 0;
